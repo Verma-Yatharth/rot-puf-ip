@@ -1,0 +1,20 @@
+# 1. Load all 6 RTL files (Layers 1 through 4)
+read_verilog rtl/ring_oscillator.v
+read_verilog rtl/ro_puf_core.v
+read_verilog rtl/ro_puf_top.v
+read_verilog rtl/puf_stabilizer.v
+read_verilog rtl/rot_vault.v
+read_verilog rtl/rot_apb_wrapper.v
+
+# 2. Synthesize the full hierarchy into generic logic gates and flip-flops
+synth -top rot_apb_wrapper
+
+# 3. Run structural checks (flags loops, undriven wires, or accidental latches)
+check
+
+# 4. Print total gate and flip-flop counts
+stat
+
+# 5. Save the synthesized gate-level netlist
+write_verilog -noattr rot_apb_synth.v
+
