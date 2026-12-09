@@ -4,6 +4,7 @@
 ![Language](https://img.shields.io/badge/HDL-Verilog--2005-green)
 ![Sim](https://img.shields.io/badge/sim-Icarus%20Verilog-orange)
 ![Synth](https://img.shields.io/badge/synth-Yosys-purple)
+![CI](https://github.com/Verma-Yatharth/rot-puf-ip/actions/workflows/ci.yml/badge.svg)
 
 A modular, synthesizable **Hardware Root-of-Trust (RoT)** IP core designed for RISC-V IoT SoCs. Instead of storing root secrets in vulnerable non-volatile memory, it derives device-unique keys on the fly from a **Ring Oscillator Physically Unclonable Function (RO-PUF)**, stabilizes them with a lightweight **Fuzzy Extractor**, protects them inside a lockable/zeroizable **Key Vault**, and exposes control over an **AMBA APB** bus interface.
 

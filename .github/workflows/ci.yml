@@ -1,0 +1,32 @@
+name: RTL Simulation & Synthesis
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog and Yosys
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog yosys make
+
+      - name: Run all simulations (Layers 1-4)
+        run: |
+          set -o pipefail
+          make test | tee sim.log
+          grep -q "Recovered over APB" sim.log
+          grep -q "Read blocked" sim.log
+          grep -q "internal_key=0000" sim.log
+
+      - name: Run Yosys synthesis check
+        run: |
+          make synth
+          grep -q "End of script." synth.log
